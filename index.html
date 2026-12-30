@@ -160,7 +160,7 @@ for (let i = 0; i < BUTTERFLIES; i++) {
 let petals = null;
 function buildPicture(img, keepStart) {
   if (petals) { scene.remove(petals); petals.geometry.dispose(); }
-  const c = document.createElement('canvas'), W = 260, H = Math.round(260 * img.height / img.width), PIC = 6.4;
+  const c = document.createElement('canvas'), W = 150, H = Math.round(150 * img.height / img.width), PIC = 5.6;
   c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H); const px = x.getImageData(0, 0, W, H).data;
   const p = [], from = [], cl = [], d = [];
   for (let gy = 0; gy < H; gy++) for (let gx = 0; gx < W; gx++) {
@@ -168,7 +168,7 @@ function buildPicture(img, keepStart) {
     const k = (px[i] + px[i + 1] + px[i + 2]) / 765; if (k < 0.08) continue;   // skip dark background
     p.push((u - 0.5) * PIC * W / H, 1 + (1 - v) * PIC, 0);
     from.push((Math.random() - 0.5) * HEART_SIZE * 2, 0.3, (Math.random() - 0.5) * HEART_SIZE * 2);
-    cl.push(Math.min(1, px[i] / 255 * 1.15 + 0.12), px[i + 1] / 255 * 0.82, Math.min(1, px[i + 2] / 255 * 1.05 + 0.08)); d.push(0.085 + k * 0.045, Math.floor(Math.random() * 4), Math.random(), 0);
+    cl.push(Math.min(1, px[i] / 255 * 1.15 + 0.12), px[i + 1] / 255 * 0.82, Math.min(1, px[i + 2] / 255 * 1.05 + 0.08)); d.push(0.15 + k * 0.07, Math.floor(Math.random() * 4), Math.random(), 0);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aFrom', new THREE.Float32BufferAttribute(from, 3));
