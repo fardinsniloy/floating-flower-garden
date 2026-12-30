@@ -35,7 +35,7 @@ ground.rotation.x=-Math.PI/2;scene.add(ground);}
 // flower sprite atlas: daisy / rose / blossom / tulip-ish, drawn with shaded petals
 function flowerAtlas(){
  const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
- const kinds=[{n:14,w:.16,len:104},{n:7,w:.42,len:88},{n:5,w:.5,len:96},{n:9,w:.3,len:98}];
+ const kinds=[{n:18,w:.12,len:110},{n:6,w:.5,len:84},{n:5,w:.62,len:92},{n:11,w:.24,len:102}];
  kinds.forEach((k,idx)=>{
   const cx=(idx%2)*256+128,cy=Math.floor(idx/2)*256+128;
   for(let layer=0;layer<2;layer++){
@@ -110,7 +110,7 @@ function butterflyTexture(){const c=document.createElement('canvas');c.width=c.h
  x.fillStyle=g;
  for(const s of[-1,1]){x.beginPath();x.ellipse(80+s*36,58,34,40,s*.55,0,Math.PI*2);x.fill();
   x.beginPath();x.ellipse(80+s*28,108,24,30,-s*.45,0,Math.PI*2);x.fill()}
- x.fillStyle='#1b1026';x.fillRect(76,42,8,80);return new THREE.CanvasTexture(c)}
+ x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=5;for(const s of[-1,1]){x.beginPath();x.ellipse(80+s*36,58,34,40,s*.55,0,Math.PI*2);x.stroke();x.beginPath();x.ellipse(80+s*28,108,24,30,-s*.45,0,Math.PI*2);x.stroke();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(80+s*42,52,7,0,Math.PI*2);x.fill();x.beginPath();x.arc(80+s*26,104,5,0,Math.PI*2);x.fill()}x.fillStyle='#1b1026';x.fillRect(76,42,8,80);return new THREE.CanvasTexture(c)}
 const BTEX=butterflyTexture(),butterflies=[];
 for(let i=0;i<140;i++){
  const m=new THREE.SpriteMaterial({map:BTEX,color:new THREE.Color(PALETTE[i%PALETTE.length]),transparent:true,depthWrite:false,opacity:.95});
