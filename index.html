@@ -74,8 +74,8 @@ function flowerTexture() {                       // 4 white flower shapes in a 2
     const cx = (i % 2) * 128 + 64, cy = Math.floor(i / 2) * 128 + 64;
     for (let k = 0; k < n; k++) {
       x.save(); x.translate(cx, cy); x.rotate(k / n * Math.PI * 2);
-      const g = x.createLinearGradient(0, 0, 0, -56); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0.55)');
-      x.fillStyle = g; x.beginPath(); x.ellipse(0, -30, 56 * w, 28, 0, 0, Math.PI * 2); x.fill(); x.restore();
+      const g = x.createLinearGradient(0, 0, 0, -56); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0.95)');
+      x.fillStyle = g; x.beginPath(); x.ellipse(0, -30, 56 * w, 28, 0, 0, Math.PI * 2); x.fill(); x.strokeStyle='rgba(0,0,0,0.35)'; x.lineWidth=3; x.stroke(); x.restore();
     }
     x.fillStyle = '#ffd36b'; x.beginPath(); x.arc(cx, cy, 9, 0, Math.PI * 2); x.fill();
   });
@@ -185,7 +185,7 @@ function buildPicture(img, keepStart) {
       }`,
     fragmentShader: `uniform sampler2D uTex; varying vec3 vCol; varying vec2 vCell;
       void main(){ vec4 t = texture2D(uTex, (vCell + vec2(gl_PointCoord.x, 1. - gl_PointCoord.y)) / 2.); if (t.a < 0.05) discard;
-        gl_FragColor = vec4(vCol * 1.18, t.a); }`,
+        gl_FragColor = vec4(vCol * (0.55 + 0.75 * t.r), t.a); }`,
   }));
   scene.add(petals); if (!keepStart) { start = performance.now(); controls.enabled = false; }
 }
