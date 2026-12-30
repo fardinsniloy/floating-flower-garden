@@ -6,7 +6,7 @@
 <title>Floating flower garden · @arpita_techai</title>
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: system-ui, sans-serif; }
-  #ui { position: fixed; left: 12px; top: 12px; z-index: 2; display: flex; gap: 8px; }
+  #ui { position: fixed; left: 12px; top: max(12px, env(safe-area-inset-top)); z-index: 2; display: flex; gap: 8px; }
   button, label { background: #1b0f1f; color: #ffc6e6; border: 1px solid #5a2b52; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
   input { display: none; }
   #credit { position: fixed; right: 12px; bottom: 10px; color: #f3dcea; font-size: 12px; opacity: .55; }
@@ -208,9 +208,9 @@ renderer.setAnimationLoop(() => {
   if (t < SPIRAL_TIME) cameraAt(t);
   else if (t < END) {                          // rise up and look at the floating picture
     cameraAt(SPIRAL_TIME); const k = (t - SPIRAL_TIME) / 3, e = k * k * (3 - 2 * k);
-    camera.position.lerp(new THREE.Vector3(0, 4, 12), e); camera.lookAt(0, 0.4 + 3.6 * e, 0);
+    camera.position.lerp(new THREE.Vector3(0, 4, innerWidth < innerHeight ? 19 : 12), e); camera.lookAt(0, 0.4 + 3.6 * e, 0);
   } else if (!controls.enabled) {
-    if (petals) { camera.position.set(0, 4, 12); controls.target.set(0, 4, 0); } else controls.target.set(0, 0.4, 0);
+    if (petals) { camera.position.set(0, 4, innerWidth < innerHeight ? 19 : 12); controls.target.set(0, 4, 0); } else controls.target.set(0, 0.4, 0);
     controls.enabled = true;
   }
   if (petals) petals.material.uniforms.uGo.value = Math.max(0, (t - SPIRAL_TIME) / 3);
