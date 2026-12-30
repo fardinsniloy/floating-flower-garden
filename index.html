@@ -20,7 +20,6 @@
 </head>
 <body>
 <div id="ui"><button id="replay">🌸 Play again</button><label>📷 Your photo<input id="photo" type="file" accept="image/*"></label></div>
-<div id="pov">POV: you said you wanted flowers.<br>he turned a whole garden into you 🦋</div><div id="final">every flower led me to you</div><div id="codebox"></div>
 <div id="credit">made by @arpita_techai</div>
 <script type="module">
 // Floating flower garden: a heart-shaped meadow under a night sky. Every flower blinks like a fairy light,
@@ -227,14 +226,6 @@ renderer.setAnimationLoop(() => {
   }
   controls.update(); composer.render();
 });
-</script>
-<script>
-const lines = ["// spiral down from the sky into her heart garden","const garden = new HeartGarden({ flowers: 4200 });","camera.spiral({ from: 26, to: 0.95, turns: 1 });","// every flower twinkles like a fairy light","flower.glow = 0.66 + 0.36 * flicker(t * (5 + seed * 9));","onBeat(b => garden.ripple(b, { speed: 9 }));","sky.set({ night: true, moon: true, stars: 4000 });","const wings = swarm(3000, PALETTE).roam(garden.heart);","onBeat(7.48, () => wings.lift(vortex));","// her face, floating — made of 7857 petals",'const her = petalSheet("her.png", { petals: 7857 });',"her.float({ waves: 2, ripples: wings.landings });","her.eyes.open(14.3);","scene.add(garden, wings, her);","renderer.setAnimationLoop(t => composer.render(t));"];
-const box = document.getElementById('codebox'); let li = 0, ci = 0, shown = [];
-function typeStep(){ if (li >= lines.length) return; const line = lines[li]; ci++; box.textContent = shown.concat(line.slice(0, ci)).slice(-7).join("\n"); if (ci >= line.length) { shown.push(line); li++; ci = 0; setTimeout(typeStep, 260); } else setTimeout(typeStep, 34); }
-typeStep();
-setTimeout(() => { document.getElementById('pov').style.opacity = 0; document.getElementById('final').style.opacity = 1; }, 15000);
-document.getElementById('replay').addEventListener('click', () => location.reload());
 </script>
 </body>
 </html>
