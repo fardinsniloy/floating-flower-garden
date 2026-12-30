@@ -147,12 +147,12 @@ function buildFace(img,keepStart){
  const p=[],cl=[],d=[],from=[];
  for(let gy=0;gy<H;gy++)for(let gx=0;gx<W;gx++){
   const i=(gy*W+gx)*4,r=px[i]/255,g=px[i+1]/255,b=px[i+2]/255;
-  const lum=.3*r+.59*g+.11*b;
-  if(lum<.055||Math.random()<.18)continue;
-  const u=gx/W,v=gy/H;
-  p.push((u-.5)*PIC*W/H,.55+(1-v)*PIC,0);
+  const lum=.3*r+.59*g+.11*b,u=gx/W,v=gy/H;
+  if(lum<.055||Math.random()<.18+(v>.78?(v-.78)*3.2:0))continue;
+  
+  p.push((u-.5)*PIC*W/H+(Math.random()-.5)*.05,.55+(1-v)*PIC+(Math.random()-.5)*.05,(Math.random()-.5)*.25);
   // pink-flower tint, features kept by luminance contrast
-  const sat=1.35,avg=(r+g+b)/3;cl.push(Math.min(1,(avg+(r-avg)*sat)*1.02+.05),Math.max(0,(avg+(g-avg)*sat)*.78),Math.min(1,(avg+(b-avg)*sat)*.98+.04));
+  const sat=1.35,avg=(r+g+b)/3;const j=.82+Math.random()*.36;cl.push(Math.min(1,(avg+(r-avg)*sat)*1.02*j+.05),Math.max(0,(avg+(g-avg)*sat)*.78*(2-j)),Math.min(1,(avg+(b-avg)*sat)*.98*j+.04));
   d.push(.145+lum*.075,Math.floor(Math.random()*4),Math.random(),0);
   const a=Math.random()*Math.PI*2,rr=Math.random()*4.6;
   from.push(Math.cos(a)*rr,.25+Math.random()*.5,Math.sin(a)*rr);
