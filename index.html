@@ -140,7 +140,7 @@ void main(){
  vCol=color;vCell=vec2(mod(aDat.y,2.),floor(aDat.y/2.));
 }`;
 function buildFace(img,keepStart){
- const W=165,H=Math.round(165*img.height/img.width),PIC=5.7;
+ const W=165,H=Math.round(165*img.height/img.width),PIC=7.4;
  const c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
  const px=x.getImageData(0,0,W,H).data;
@@ -150,9 +150,9 @@ function buildFace(img,keepStart){
   const lum=.3*r+.59*g+.11*b;
   if(lum<.055||Math.random()<.18)continue;
   const u=gx/W,v=gy/H;
-  p.push((u-.5)*PIC*W/H,1.05+(1-v)*PIC,0);
+  p.push((u-.5)*PIC*W/H,.55+(1-v)*PIC,0);
   // pink-flower tint, features kept by luminance contrast
-  cl.push(Math.min(1,r*1.12+.1),g*.84,Math.min(1,b*1.04+.07));
+  const sat=1.35,avg=(r+g+b)/3;cl.push(Math.min(1,(avg+(r-avg)*sat)*1.02+.05),Math.max(0,(avg+(g-avg)*sat)*.78),Math.min(1,(avg+(b-avg)*sat)*.98+.04));
   d.push(.145+lum*.075,Math.floor(Math.random()*4),Math.random(),0);
   const a=Math.random()*Math.PI*2,rr=Math.random()*4.6;
   from.push(Math.cos(a)*rr,.25+Math.random()*.5,Math.sin(a)*rr);
@@ -191,20 +191,21 @@ function frame(){
   camera.lookAt(0,.45,0);
  }else if(t<11.5){ // petals lift, camera rises to face height
   const k=ease(clamp01((t-7)/4.5));
-  camera.position.lerpVectors(new THREE.Vector3(2.2,1.5,7.2),new THREE.Vector3(0,3.95,portrait?15.5:11),k);
-  camera.lookAt(0,.45+k*3.5,0);
+  camera.position.lerpVectors(new THREE.Vector3(2.2,1.5,7.2),new THREE.Vector3(0,3.95,portrait?13.2:10),k);
+  camera.lookAt(0,.45+k*3.85,0);
  }else{
-  camera.position.set(Math.sin(t*.12)*.35,3.95+Math.sin(t*.5)*.08,portrait?15.5:11);
-  camera.lookAt(0,3.95,0);
+  camera.position.set(Math.sin(t*.12)*.35,4.3+Math.sin(t*.5)*.08,portrait?13.2:10);
+  camera.lookAt(0,4.3,0);
  }
  if(petals)petals.material.uniforms.uGo.value=clamp01((t-7)/4.5);
+ garden.position.y=-clamp01((t-8)/4)*3.2;
  const lift=clamp01((t-6.5)/5);
  for(const b of butterflies){
   const u=b.userData,a=u.a+t*u.sp;
   const r=u.r*(1-lift*.45),h=u.h+lift*(2.2+Math.sin(u.ph)*1.2);
   b.position.set(Math.cos(a)*r,h+Math.sin(t*1.7+u.ph)*.35,Math.sin(a)*r*.75+lift*1.5);
   const flap=.45+.55*Math.abs(Math.sin(t*9+u.ph));
-  b.scale.set(.72*flap,.62,1);
+  b.scale.set(.5*flap,.44,1);
  }
  composer.render();
 }
