@@ -52,7 +52,7 @@ const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.05, 3
 const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.enabled = false;
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.85, 0.55, 0.55));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.4, 0.8));
 composer.addPass(new OutputPass());
 
 // ground + stars + moon
@@ -185,7 +185,7 @@ function buildPicture(img, keepStart) {
       }`,
     fragmentShader: `uniform sampler2D uTex; varying vec3 vCol; varying vec2 vCell;
       void main(){ vec4 t = texture2D(uTex, (vCell + vec2(gl_PointCoord.x, 1. - gl_PointCoord.y)) / 2.); if (t.a < 0.05) discard;
-        gl_FragColor = vec4(vCol * (0.55 + 0.75 * t.r), t.a); }`,
+        gl_FragColor = vec4(vCol * (0.45 + 0.6 * t.r), t.a); }`,
   }));
   scene.add(petals); if (!keepStart) { start = performance.now(); controls.enabled = false; }
 }
